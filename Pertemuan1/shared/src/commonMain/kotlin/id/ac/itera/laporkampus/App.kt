@@ -20,31 +20,15 @@ import laporkampus.shared.generated.resources.Res
 import laporkampus.shared.generated.resources.compose_multiplatform
 
 @Composable
-@Preview
-fun App() {
-    MaterialTheme {
-        var showContent by remember { mutableStateOf(false) }
-        Column(
-            modifier = Modifier
-                .background(MaterialTheme.colorScheme.primaryContainer)
-                .safeContentPadding()
-                .fillMaxSize(),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Button(onClick = { showContent = !showContent }) {
-                Text("Click me!")
-            }
-            AnimatedVisibility(showContent) {
-                val greeting = remember { Greeting().greet() }
-                Column(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    Text("Halo, Syehabudin!")
-                    Text("NIM: 124140102")
-                    Text("Platform: $greeting")
-                }
-            }
+fun App() = MaterialTheme {
+    var tampil by remember { mutableStateOf(false) }
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        Text("LaporKampus")
+        Text("Halo, Syehabudin!")
+        Text("NIM: 124140102")
+        Button(onClick = { tampil = !tampil }) {
+            Text("Cek platform")
         }
+        AnimatedVisibility(tampil) { Text("Berjalan di ${namaPlatform()}") }
     }
 }

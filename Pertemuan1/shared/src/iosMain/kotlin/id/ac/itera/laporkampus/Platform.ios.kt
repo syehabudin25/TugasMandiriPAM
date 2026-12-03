@@ -7,3 +7,5 @@ class IOSPlatform: Platform {
 }
 
 actual fun getPlatform(): Platform = IOSPlatform()
+actual fun namaPlatform(): String =
+    UIDevice.currentDevice.systemName()

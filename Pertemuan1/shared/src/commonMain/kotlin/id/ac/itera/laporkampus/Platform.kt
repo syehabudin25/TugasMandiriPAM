@@ -5,3 +5,8 @@ interface Platform {
 }
 
 expect fun getPlatform(): Platform
+
+expect fun namaPlatform(): String
+
+fun sapaan(): String =
+    "Halo, Syehabudin!\nNIM: 124140102\nBerjalan di ${namaPlatform()}"
