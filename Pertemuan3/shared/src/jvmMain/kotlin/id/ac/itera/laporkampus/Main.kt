@@ -1,8 +1,9 @@
 package id.ac.itera.laporkampus
 
 import id.ac.itera.laporkampus.data.pantauStatus
+import id.ac.itera.laporkampus.data.label
+import id.ac.itera.laporkampus.data.pantauStatus
 import kotlinx.coroutines.runBlocking
-import id.ac.itera.laporkampus.model.label
 import kotlin.system.measureTimeMillis
 
 fun main() = runBlocking {

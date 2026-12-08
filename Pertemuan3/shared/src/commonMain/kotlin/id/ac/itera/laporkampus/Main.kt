@@ -1,19 +1,21 @@
-package data
+package id.ac.itera.laporkampus
 
 import id.ac.itera.laporkampus.data.pantauStatus
-import kotlinx.coroutines.runBlocking
-import id.ac.itera.laporkampus.model.label
+import id.ac.itera.laporkampus.model.StatusLaporan
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
-import id.ac.itera.laporkampus.model.StatusLaporan
+import kotlinx.coroutines.runBlocking
 
-fun main() = runBlocking {
-    pantauStatus(7)
-        .map { it.label() }
-        .filter { it != StatusLaporan.Baru.label() }
-        .onEach { println("Log: $it") }
-        .collect { println("Notifikasi: $it") }
+fun main() {
+    val semua = banyak
+    val baru = semua.filter { it.status is StatusLaporan.Baru }
+    val judul = semua.map { it.judul }
+    val terbaru = semua.sortedByDescending { it.id }
+    val perLokasi = semua.groupBy { it.lokasi }
+    val adaFoto = semua.count { it.fotoUrl != null }
+    println(baru.size)
+    println(judul)
+    println(terbaru.map { it.id })
+    println(adaFoto)
 }
-
-

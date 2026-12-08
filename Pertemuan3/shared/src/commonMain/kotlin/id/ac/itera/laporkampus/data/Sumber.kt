@@ -1,10 +1,10 @@
 package id.ac.itera.laporkampus.data
 
+import id.ac.itera.laporkampus.model.Laporan
+import id.ac.itera.laporkampus.model.StatusLaporan
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
-import id.ac.itera.laporkampus.model.Laporan
-import id.ac.itera.laporkampus.model.StatusLaporan
 
 interface Sumber<T> {
     suspend fun ambil(id: Int): T
