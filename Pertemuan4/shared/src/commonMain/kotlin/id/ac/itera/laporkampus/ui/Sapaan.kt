@@ -1,3 +1,5 @@
+package id.ac.itera.laporkampus.ui
+
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.sp
@@ -9,6 +11,7 @@ fun SapaanPelapor(nama: String) {
         fontSize = 24.sp
     )
 }
+
 @Composable
 fun App() {
     SapaanPelapor(nama = "Rina")

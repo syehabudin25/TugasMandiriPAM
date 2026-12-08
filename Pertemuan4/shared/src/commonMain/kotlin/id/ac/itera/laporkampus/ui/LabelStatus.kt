@@ -20,7 +20,7 @@ fun LabelStatus(status: StatusLaporan) {
         StatusLaporan.Baru -> "Baru" to Color(0xFFE6E2D6)
         is StatusLaporan.Diproses -> "Diproses" to Color(0xFFF6EDCF)
         is StatusLaporan.Selesai -> "Selesai" to Color(0xFFDCEFD6)
-        is StatusLaporan.Ditolak -> "Ditolak" to Color(0xFFFADBD8)
+        is StatusLaporan.Ditolak -> "Ditolak" to Color(0xFFF3D6D6)
     }
     Text(
         text = teks,

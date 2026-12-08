@@ -1,5 +1,3 @@
-@file:JvmName("MainCommon")
-
 package id.ac.itera.laporkampus
 
 import id.ac.itera.laporkampus.data.pantauStatus
@@ -9,7 +7,6 @@ import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.runBlocking
-import kotlin.jvm.JvmName
 
 fun main() {
     val semua = banyak
