@@ -1,8 +1,11 @@
-package id.ac.itera.laporkampus.data
+package id.ac.itera.laporkampus
 
 import kotlinx.coroutines.CancellationException
+import id.ac.itera.laporkampus.data.Sumber
+import id.ac.itera.laporkampus.data.SumberLaporanPalsu
+import id.ac.itera.laporkampus.data.ringkas
 import id.ac.itera.laporkampus.model.Laporan
-import id.ac.itera.laporkampus.model.ringkas
+
 val sumber: Sumber<Laporan> = SumberLaporanPalsu()
 suspend fun muatAman(id: Int): String =
     try {

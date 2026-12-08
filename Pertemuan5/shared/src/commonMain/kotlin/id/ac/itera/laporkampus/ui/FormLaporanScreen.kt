@@ -13,20 +13,13 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 
 @Composable
 fun FormLaporanScreen(
-    selesai: () -> Unit = {},
     vm: FormLaporanViewModel = viewModel { FormLaporanViewModel() }
 ) {
     val state by vm.uiState.collectAsState()
     Column(Modifier.padding(16.dp)) {
         KolomTeks("Judul", state.judul, vm::ubahJudul)
         KolomTeks("Lokasi", state.lokasi, vm::ubahLokasi)
-        Button(
-            onClick = {
-                vm.kirim()
-                selesai()
-            },
-            enabled = state.bisaKirim
-        ) {
+        Button(onClick = vm::kirim, enabled = state.bisaKirim) {
             Text(if (state.sedangMengirim) "Mengirim" else "Kirim")
         }
         state.pesan?.let { Text(it) }
