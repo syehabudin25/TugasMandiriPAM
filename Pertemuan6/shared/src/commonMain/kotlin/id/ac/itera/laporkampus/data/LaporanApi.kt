@@ -1,18 +1,27 @@
 package id.ac.itera.laporkampus.data
 
 import io.ktor.client.HttpClient
-import id.ac.itera.laporkampus.model.Laporan
+import io.ktor.client.call.body
+import io.ktor.client.request.get
+import io.ktor.client.request.post
+import io.ktor.client.request.setBody
+import io.ktor.http.ContentType
+import io.ktor.http.contentType
+
+// Kelompok memakai API publik atau mock API sendiri.
+// Isi dengan alamat itu, tanpa garis miring di akhir.
+const val BASE_URL = "https://..."
 
 class LaporanApi(private val client: HttpClient) {
-    suspend fun ambilSemua(): List<Laporan> {
-        return listOf(
-            Laporan(1, "Proyektor mati", "GKU 1 R201", null),
-            Laporan(2, "AC mati", "GKU 2 R305", null),
-            Laporan(3, "Keran bocor", "Perpustakaan", null)
-        )
-    }
+    suspend fun semua(): List<LaporanDto> =
+        client.get("$BASE_URL/laporan").body()
 
-    suspend fun ambil(id: Int): Laporan {
-        return Laporan(id, "Laporan #$id", "Lokasi $id", null)
-    }
+    suspend fun ambil(id: Int): LaporanDto =
+        client.get("$BASE_URL/laporan/$id").body()
+
+    suspend fun kirim(baru: LaporanBaruDto): LaporanDto =
+        client.post("$BASE_URL/laporan") {
+            contentType(ContentType.Application.Json)
+            setBody(baru)
+        }.body()
 }

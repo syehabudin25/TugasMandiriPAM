@@ -5,7 +5,7 @@ import androidx.navigation.NavGraph.Companion.findStartDestination
 
 fun pindahTab(nav: NavController, rute: Any) {
     nav.navigate(rute) {
-        popUpTo(nav.graph.findStartDestination().route ?: "") {
+        popUpTo(nav.graph.findStartDestination().id) {
             saveState = true
         }
         launchSingleTop = true

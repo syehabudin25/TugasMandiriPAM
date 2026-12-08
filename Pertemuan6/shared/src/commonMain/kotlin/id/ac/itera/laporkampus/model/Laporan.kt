@@ -1,5 +1,7 @@
 package id.ac.itera.laporkampus.model
 
+import id.ac.itera.laporkampus.model.StatusLaporan
+
 data class Laporan(
     val id: Int,
     val judul: String,
@@ -8,7 +10,7 @@ data class Laporan(
     val status: StatusLaporan = StatusLaporan.Baru
 )
 
-fun mainLaporanDemo() {
+fun main() {
     val a = Laporan(7, "proyekto mati", "GKU 1 R201", null)
     val b = a.copy(judul = "proyektor mati total")
     println (a.judul)

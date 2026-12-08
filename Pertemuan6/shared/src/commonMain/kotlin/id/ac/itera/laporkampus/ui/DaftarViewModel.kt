@@ -2,30 +2,34 @@ package id.ac.itera.laporkampus.ui
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import id.ac.itera.laporkampus.data.SumberLaporanJaringan
+import id.ac.itera.laporkampus.data.Sumber
+import id.ac.itera.laporkampus.data.pesanUntuk
+import id.ac.itera.laporkampus.model.Laporan
+import id.ac.itera.laporkampus.ui.DaftarUiState.Berhasil
+import id.ac.itera.laporkampus.ui.DaftarUiState.Gagal
+import id.ac.itera.laporkampus.ui.DaftarUiState.Memuat
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlin.coroutines.cancellation.CancellationException
 
 class DaftarViewModel(
-    private val sumber: SumberLaporanJaringan
+    private val sumber: Sumber<Laporan>
 ) : ViewModel() {
-    private val _uiState = MutableStateFlow<DaftarUiState>(DaftarUiState.Memuat)
-    val uiState: StateFlow<DaftarUiState> = _uiState.asStateFlow()
-
-    init {
-        muat()
-    }
+    private val _uiState =
+        MutableStateFlow<DaftarUiState>(Memuat)
+    val uiState = _uiState.asStateFlow()
+    init { muat() }
 
     fun muat() {
         viewModelScope.launch {
-            _uiState.value = DaftarUiState.Memuat
-            try {
-                val daftar = sumber.ambilSemua()
-                _uiState.value = DaftarUiState.Berhasil(daftar)
+            _uiState.value = Memuat
+            _uiState.value = try {
+                Berhasil(sumber.semua())
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
-                _uiState.value = DaftarUiState.Gagal(e.message ?: "Gagal memuat data")
+                Gagal(pesanUntuk(e))
             }
         }
     }

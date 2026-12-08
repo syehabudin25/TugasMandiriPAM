@@ -1,14 +1,16 @@
 package id.ac.itera.laporkampus.data
 
+import id.ac.itera.laporkampus.model.Laporan
+import id.ac.itera.laporkampus.model.StatusLaporan
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
-import id.ac.itera.laporkampus.model.Laporan
-import id.ac.itera.laporkampus.model.StatusLaporan
 
 interface Sumber<T> {
+    suspend fun semua(): List<T> 
     suspend fun ambil(id: Int): T
     fun pantau(id: Int): Flow<T>
+    suspend fun kirim(baru: T): T
 }
 fun contohLaporan(id: Int) = Laporan(id, "Proyektor mati", "GKU 1 R201", null)
 class SumberLaporanPalsu : Sumber<Laporan> {
